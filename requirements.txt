@@ -1,0 +1,10 @@
+# Direct dependencies for the project.
+# Pip installs the platform-specific packages these need for Windows, macOS, or Linux.
+ipykernel==7.4.0
+jupyter==1.1.1
+matplotlib==3.11.2
+nbconvert==7.18.0
+notebook==7.7.0
+numpy==2.6.0
+opencv-python==5.1.0.95
+pandas==3.1.2
