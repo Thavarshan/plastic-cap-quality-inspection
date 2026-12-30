@@ -9,7 +9,7 @@ if not exist ".venv\Scripts\python.exe" (
 
 set "PY=.venv\Scripts\python.exe"
 
-"%PY%" -c "import cv2, numpy, matplotlib, pandas, nbconvert, notebook" >nul 2>nul
+"%PY%" -c "import cv2, numpy, matplotlib, pandas, nbconvert, notebook, ipykernel" >nul 2>nul
 if errorlevel 1 (
     echo The Python environment is incomplete. Running setup...
     call setup.bat --no-pause
@@ -18,13 +18,13 @@ if errorlevel 1 (
 
 echo.
 echo Executing notebook...
-"%PY%" -m jupyter nbconvert --to notebook --execute --inplace "plastic_cap_quality_inspection.ipynb" --ExecutePreprocessor.timeout=120
+"%PY%" -m jupyter nbconvert --to notebook --execute "plastic_cap_quality_inspection.ipynb" --output "plastic_cap_quality_inspection.executed.ipynb" --ExecutePreprocessor.timeout=120
 if errorlevel 1 goto :notebook_failed
 
 echo.
 echo Notebook executed successfully.
 echo Opening Jupyter Notebook. Close the Jupyter server window when you are done.
-"%PY%" -m jupyter notebook "plastic_cap_quality_inspection.ipynb"
+"%PY%" -m jupyter notebook "plastic_cap_quality_inspection.executed.ipynb"
 if errorlevel 1 goto :jupyter_failed
 exit /b 0
 
